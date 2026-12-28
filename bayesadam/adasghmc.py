@@ -122,7 +122,7 @@ class AdaSGHMC(Optimizer):
 
 
 def construct_prior(model):
-    """construct a prior based on the distibution of weights in a model"""
+    """construct a prior based on the distribution of weights in a model"""
     prior = [] 
     for p in model.parameters():
         if torch.numel(p) >= 1:
