@@ -97,7 +97,7 @@ class PSGHMC(Optimizer):
         exp_p_avg_sq *= (1-ema_factor_a)
         exp_p_avg_sq += (ema_factor_a)*param_value**2
 
-        #TODO: Improve variance estimate numerical stabilitiy
+        #TODO: Improve variance estimate numerical stability
         p_variance = torch.maximum(exp_p_avg_sq-exp_p_avg**2,torch.tensor(0))
         
         scale = torch.sqrt(p_variance+eps_a)
@@ -148,7 +148,7 @@ class PSGHMC(Optimizer):
 
 
 def construct_prior(model):
-    """construct a prior based on the distibution of weights in a model"""
+    """construct a prior based on the distribution of weights in a model"""
     prior = [] 
     for p in model.parameters():
         if torch.numel(p) >= 1:
